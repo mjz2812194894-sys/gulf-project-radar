@@ -1,5 +1,7 @@
 # Gulf Project Radar
 
+**[Live demo](https://mjz2812194894-sys.github.io/gulf-project-radar/)** — open the dashboard in the browser. It is the static site in `docs/`, served by GitHub Pages.
+
 Gulf Project Radar tracks industrial construction in **Saudi Arabia** and **Oman** for people who sell steel structures: manufacturing plants, factory buildings, warehouses, and logistics parks, including foreign manufacturers setting up in industrial cities. It collects public signals, asks the xAI Grok API for a structured project record, merges duplicates, writes a weekly Markdown digest, and publishes a one-page dashboard.
 
 This is a portfolio project for the xAI Grok for Builders program. With no API key it runs entirely on a bundled snapshot of public reports. Of the 19 demo rows, 16 are factories, warehouses, logistics buildings, or process plants in places such as Jubail, KAEC, Jeddah's industrial cities, SPARK, Sudair, Ras Al-Khair, Sohar, Duqm, and Salalah. Three are energy projects.
@@ -12,7 +14,7 @@ This is a portfolio project for the xAI Grok for Builders program. With no API k
 2. **Extract.** Each item is sent to the Grok API on the OpenAI-compatible endpoint `https://api.x.ai/v1`. The call uses Chat Completions with a strict JSON schema: project name, country, city, industrial zone, owner, EPC or main contractor, package and awardee, stage, steel tonnage, investment, sector, summary, source URL, and date.
 3. **Merge.** Records that describe the same project are deduplicated. A later source can move the stage or fill a blank field. Steel tonnage is kept only when the source text states a steel weight. Area, production capacity, and cost are never turned into tonnes. A null tonnage is shown as **Undisclosed**.
 4. **Digest.** A weekly Markdown file lists projects that are new or changed since the previous snapshot.
-5. **Dashboard.** `docs/index.html` is a static page (no backend) with filters for country, stage, and sector, and sorting by date, name, tonnage, or US-dollar investment. Every row links to its source. GitHub Pages can serve the `docs/` folder as-is.
+5. **Dashboard.** [`docs/index.html`](docs/index.html) is a static page (no backend) with filters for country, stage, and sector, and sorting by date, name, tonnage, or US-dollar investment. Every row links to its source. The same file is the [live demo](https://mjz2812194894-sys.github.io/gulf-project-radar/).
 
 ## Architecture
 
