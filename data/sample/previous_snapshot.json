@@ -1,0 +1,398 @@
+[
+  {
+    "id": "saudi-arabia-amiral-petrochemical",
+    "project_name": "Amiral petrochemical complex",
+    "country": "Saudi Arabia",
+    "city": "Jubail",
+    "industrial_zone": "SATORP refinery, Jubail",
+    "owner_developer": "Aramco and TotalEnergies (SATORP refinery expansion)",
+    "epc_contractor": null,
+    "package": "EPC",
+    "package_awardee": "Hyundai Engineering & Construction (mixed-feed cracker and utilities); Maire Tecnimont (polyethylene units and derivatives); Sinopec Engineering (Group) Saudi (tank farm and SATORP integration)",
+    "stage": "under construction",
+    "steel_tonnage_tonnes": null,
+    "investment_value": "$11 billion",
+    "investment_usd": 11000000000,
+    "sector": "Petrochemicals",
+    "summary": "Aramco and TotalEnergies awarded EPC contracts on 24 June 2023 for the $11 billion Amiral petrochemical expansion at the SATORP refinery in Jubail, and the release says construction was starting.",
+    "source_url": "https://www.aramco.com/en/news-media/news/2023/aramco-and-totalenergies-award-contracts-for-$11-billion-amiral-project",
+    "source_date": "2023-06-24",
+    "sources": [
+      {
+        "url": "https://www.aramco.com/en/news-media/news/2023/aramco-and-totalenergies-award-contracts-for-$11-billion-amiral-project",
+        "title": "Aramco and TotalEnergies award contracts for the $11 billion Amiral project",
+        "published": "2023-06-24",
+        "source_name": "Aramco"
+      },
+      {
+        "url": "https://totalenergies.com/newsroom/aramco-and-totalenergies-award-contracts-11-billion-amiral-project/",
+        "title": "Aramco and TotalEnergies award contracts for $11 billion Amiral project",
+        "published": "2023-06-24",
+        "source_name": "TotalEnergies"
+      }
+    ],
+    "first_seen": "2023-06-24",
+    "last_seen": "2023-06-24",
+    "progress_note": null,
+    "notes": "The stored investment is the $11 billion complex figure stated in the release. A further $4 billion is described as expected downstream investment, not as an awarded contract, and is not added. No steel tonnage is stated. Other named awardees were Gulf Consolidated Contractors (transfer pipelines), Mohammed Ali Al-Suwailem Trading and Contracting (industrial support facilities), Mofarreh Marzouq Al Harbi and Partners (site preparation), and Mobarak M. AlSalomi and Partners for Cont. Co (temporary construction facilities). Same award as the Aramco release of the same day. No steel tonnage is stated.",
+    "tonnage_conflict": false
+  },
+  {
+    "id": "saudi-arabia-jafurah-phase2",
+    "project_name": "Jafurah phase two development",
+    "country": "Saudi Arabia",
+    "city": null,
+    "industrial_zone": "Jafurah, with Riyas natural gas liquids facilities in Jubail",
+    "owner_developer": "Aramco",
+    "epc_contractor": null,
+    "package": null,
+    "package_awardee": null,
+    "stage": "awarded",
+    "steel_tonnage_tonnes": null,
+    "investment_value": "around $12.4 billion (phase-two contracts)",
+    "investment_usd": 12400000000,
+    "sector": "Natural gas",
+    "summary": "Aramco awarded 16 phase-two contracts worth around $12.4 billion on 30 June 2024 for the Jafurah gas development, including the Jafurah Gas Plant expansion and Riyas NGL facilities in Jubail.",
+    "source_url": "https://www.aramco.com/en/news-media/news/2024/aramcos-strategic-gas-expansion-progresses-with-25bn-contract-awards",
+    "source_date": "2024-06-30",
+    "sources": [
+      {
+        "url": "https://www.aramco.com/en/news-media/news/2024/aramcos-strategic-gas-expansion-progresses-with-25bn-contract-awards",
+        "title": "Aramco awards about $12.4 billion of contracts for Jafurah phase two",
+        "published": "2024-06-30",
+        "source_name": "Aramco"
+      }
+    ],
+    "first_seen": "2024-06-30",
+    "last_seen": "2024-06-30",
+    "progress_note": null,
+    "notes": "The stored investment is the phase-two contract total. Aramco's statement that lifecycle investment at Jafurah is expected to exceed $100 billion is not stored as this record's investment. Contractors for the 16 contracts were not named. No steel tonnage is stated. Phase one's anticipated start-up timing is a separate statement in the same release and is not the stage of this phase-two award.",
+    "tonnage_conflict": false
+  },
+  {
+    "id": "saudi-arabia-master-gas-system-phase3",
+    "project_name": "Master Gas System phase three",
+    "country": "Saudi Arabia",
+    "city": null,
+    "industrial_zone": null,
+    "owner_developer": "Aramco",
+    "epc_contractor": null,
+    "package": null,
+    "package_awardee": null,
+    "stage": "awarded",
+    "steel_tonnage_tonnes": null,
+    "investment_value": "around $8.8 billion (phase-three contracts)",
+    "investment_usd": 8800000000,
+    "sector": "Gas infrastructure",
+    "summary": "On 30 June 2024 Aramco awarded 15 lump-sum turnkey contracts worth around $8.8 billion for phase three of the Master Gas System, covering pipelines and 17 gas compression trains.",
+    "source_url": "https://www.aramco.com/en/news-media/news/2024/aramcos-strategic-gas-expansion-progresses-with-25bn-contract-awards",
+    "source_date": "2024-06-30",
+    "sources": [
+      {
+        "url": "https://www.aramco.com/en/news-media/news/2024/aramcos-strategic-gas-expansion-progresses-with-25bn-contract-awards",
+        "title": "Aramco awards about $8.8 billion for Master Gas System phase three",
+        "published": "2024-06-30",
+        "source_name": "Aramco"
+      }
+    ],
+    "first_seen": "2024-06-30",
+    "last_seen": "2024-06-30",
+    "progress_note": null,
+    "notes": "Individual contractors were not named. No steel tonnage is stated. The $8.8 billion figure is the combined phase-three award, not the separate Jafurah phase-two total in the same release.",
+    "tonnage_conflict": false
+  },
+  {
+    "id": "saudi-arabia-ma-aden-third-phosphate-fertilizer",
+    "project_name": "Ma'aden third phosphate fertilizer plant",
+    "country": "Saudi Arabia",
+    "city": null,
+    "industrial_zone": "Ras Al-Khair and Wa'ad Al-Shamal",
+    "owner_developer": "Saudi Arabian Mining Co. (Ma'aden)",
+    "epc_contractor": null,
+    "package": "construction",
+    "package_awardee": "China National Chemical Engineering (general construction at Ras Al-Khair, SR1.22 billion); Sinopec Nanjing Engineering and Construction (Wa'ad Al-Shamal, SR1.36 billion); Tekfen Construction and Installation (Wa'ad Al-Shamal, SR877 million)",
+    "stage": "awarded",
+    "steel_tonnage_tonnes": null,
+    "investment_value": "SR3.45 billion ($921.58 million) for three contracts",
+    "investment_usd": 921580000,
+    "sector": "Mining",
+    "summary": "On 16 January 2025 Arab News reported three Ma'aden contracts worth SR3.45 billion ($921.58 million) for the third phosphate fertilizer plant, split between Ras Al-Khair and Wa'ad Al-Shamal.",
+    "source_url": "https://www.arabnews.com/node/2586671/business-economy",
+    "source_date": "2025-01-16",
+    "sources": [
+      {
+        "url": "https://www.arabnews.com/node/2586671/business-economy",
+        "title": "Saudi Ma'aden awards $921m contracts for its 3rd phosphate fertilizer plant",
+        "published": "2025-01-16",
+        "source_name": "Arab News"
+      }
+    ],
+    "first_seen": "2025-01-16",
+    "last_seen": "2025-01-16",
+    "progress_note": null,
+    "notes": "The SR24 billion figure is the 2016 project estimate repeated in the article, not the value of the January 2025 contracts, so it is not stored as the investment. The article's remark that full capacity was initially projected by 2024 is a 2016 projection, not a statement that the plant was operating. The 3 million metric tonnes is phosphate production capacity, not steel. No steel tonnage is stated.",
+    "tonnage_conflict": false
+  },
+  {
+    "id": "oman-marsa-lng",
+    "project_name": "Marsa LNG",
+    "country": "Oman",
+    "city": "Sohar",
+    "industrial_zone": "Port of Sohar",
+    "owner_developer": "Marsa Liquefied Natural Gas (TotalEnergies 80%, OQ 20%)",
+    "epc_contractor": null,
+    "package": "EPC",
+    "package_awardee": "Technip Energies (LNG plant); CB&I (165,000 m3 LNG tank)",
+    "stage": "awarded",
+    "steel_tonnage_tonnes": null,
+    "investment_value": null,
+    "investment_usd": null,
+    "sector": "LNG",
+    "summary": "TotalEnergies and OQ announced FID on 22 April 2024 for a 1 million tonne-a-year LNG plant at the port of Sohar, with EPC awarded to Technip Energies and the tank to CB&I.",
+    "source_url": "https://totalenergies.com/newsroom/oman-totalenergies-launches-marsa-lng-project-and-deploys-its-multi-energy",
+    "source_date": "2024-04-22",
+    "sources": [
+      {
+        "url": "https://totalenergies.com/newsroom/oman-totalenergies-launches-marsa-lng-project-and-deploys-its-multi-energy",
+        "title": "TotalEnergies and OQ take FID on Marsa LNG in Sohar",
+        "published": "2024-04-22",
+        "source_name": "TotalEnergies"
+      }
+    ],
+    "first_seen": "2024-04-22",
+    "last_seen": "2024-04-22",
+    "progress_note": null,
+    "notes": "The TotalEnergies release used here does not state a total investment or a steel tonnage. The 1 million tonne figure is LNG output, not steel. Startup is described as expected in the first quarter of 2028, which is not recorded as an operating status.",
+    "tonnage_conflict": false
+  },
+  {
+    "id": "oman-duqm-refinery",
+    "project_name": "Duqm Refinery",
+    "country": "Oman",
+    "city": "Duqm",
+    "industrial_zone": "Special Economic Zone at Duqm",
+    "owner_developer": "OQ Group and Kuwait Petroleum International",
+    "epc_contractor": null,
+    "package": null,
+    "package_awardee": null,
+    "stage": "operating",
+    "steel_tonnage_tonnes": null,
+    "investment_value": "capital exceeding 3.5 billion Omani riyals",
+    "investment_usd": null,
+    "sector": "Refining",
+    "summary": "The Duqm Refinery was inaugurated on 7 February 2024. The Foreign Ministry report names OQ and Kuwait Petroleum International as partners and describes a capital exceeding 3.5 billion Omani riyals.",
+    "source_url": "https://www.fm.gov.om/en/1640/",
+    "source_date": "2024-02-07",
+    "sources": [
+      {
+        "url": "https://www.fm.gov.om/en/1640/",
+        "title": "His Majesty opens Duqm refinery in presence of Emir of Kuwait",
+        "published": "2024-02-07",
+        "source_name": "Foreign Ministry of Oman"
+      }
+    ],
+    "first_seen": "2024-02-07",
+    "last_seen": "2024-02-07",
+    "progress_note": null,
+    "notes": "The page says the project raises the Sultanate's refining capacity to more than 500,000 barrels per day. That is the Sultanate's capacity, not a stated nameplate for this refinery, so it is not stored as plant capacity. No US dollar figure and no steel tonnage are stated. The page is an unofficial English version of an Arabic report.",
+    "tonnage_conflict": false
+  },
+  {
+    "id": "oman-marafiq-duqm-utilities",
+    "project_name": "Marafiq Duqm utilities",
+    "country": "Oman",
+    "city": "Duqm",
+    "industrial_zone": "Special Economic Zone at Duqm",
+    "owner_developer": "Marafiq",
+    "epc_contractor": null,
+    "package": null,
+    "package_awardee": null,
+    "stage": "operating",
+    "steel_tonnage_tonnes": null,
+    "investment_value": "196 million Omani riyals",
+    "investment_usd": null,
+    "sector": "Utilities",
+    "summary": "The Foreign Ministry report says the Marafiq energy and water project for the Duqm Refinery was complete at the 7 February 2024 opening, with an investment of 196 million Omani riyals.",
+    "source_url": "https://www.fm.gov.om/en/1640/",
+    "source_date": "2024-02-07",
+    "sources": [
+      {
+        "url": "https://www.fm.gov.om/en/1640/",
+        "title": "Marafiq utilities project completed alongside the Duqm Refinery opening",
+        "published": "2024-02-07",
+        "source_name": "Foreign Ministry of Oman"
+      }
+    ],
+    "first_seen": "2024-02-07",
+    "last_seen": "2024-02-07",
+    "progress_note": null,
+    "notes": "No EPC contractor, US dollar figure, or steel tonnage is stated on this page.",
+    "tonnage_conflict": false
+  },
+  {
+    "id": "oman-ras-markaz-oil-storage",
+    "project_name": "Ras Markaz oil storage",
+    "country": "Oman",
+    "city": "Ras Markaz",
+    "industrial_zone": null,
+    "owner_developer": "Omani Tank Company",
+    "epc_contractor": null,
+    "package": null,
+    "package_awardee": null,
+    "stage": "operating",
+    "steel_tonnage_tonnes": null,
+    "investment_value": "200 million Omani riyals",
+    "investment_usd": null,
+    "sector": "Storage",
+    "summary": "The Foreign Ministry report says the Omani Tank Company oil-storage project at Ras Markaz was complete at the refinery opening, with an investment of 200 million Omani riyals.",
+    "source_url": "https://www.fm.gov.om/en/1640/",
+    "source_date": "2024-02-07",
+    "sources": [
+      {
+        "url": "https://www.fm.gov.om/en/1640/",
+        "title": "Omani Tank Company storage project at Ras Markaz completed with the refinery opening",
+        "published": "2024-02-07",
+        "source_name": "Foreign Ministry of Oman"
+      }
+    ],
+    "first_seen": "2024-02-07",
+    "last_seen": "2024-02-07",
+    "progress_note": null,
+    "notes": "No EPC contractor, US dollar figure, or steel tonnage is stated. The page uses the singular 'Omani Riyal'.",
+    "tonnage_conflict": false
+  },
+  {
+    "id": "saudi-arabia-neom-green-hydrogen",
+    "project_name": "NEOM Green Hydrogen plant",
+    "country": "Saudi Arabia",
+    "city": null,
+    "industrial_zone": "Oxagon, NEOM",
+    "owner_developer": "NEOM Green Hydrogen Company (joint venture of ACWA Power, Air Products, and NEOM)",
+    "epc_contractor": "Air Products",
+    "package": "EPC",
+    "package_awardee": "Air Products (notice to proceed in June 2023 for the hydrogen facility); Larsen & Toubro (power transmission and generation, December 2022)",
+    "stage": "under construction",
+    "steel_tonnage_tonnes": null,
+    "investment_value": "$8.4 billion (financial close, May 2023)",
+    "investment_usd": 8400000000,
+    "sector": "Hydrogen",
+    "summary": "NGHC recorded financial close of $8.4 billion in May 2023 and issued a notice to proceed to Air Products in June 2023. This baseline slice has no later construction percentage.",
+    "source_url": "https://nghc.com/about/partners/",
+    "source_date": "2023-06-30",
+    "sources": [
+      {
+        "url": "https://nghc.com/news/worlds-largest-green-hydrogen-plant-achieves-90-overall-construction-completion-across-all-sites/",
+        "title": "NEOM green hydrogen plant reaches 90 percent construction completion",
+        "published": "2026-03-26",
+        "source_name": "NEOM Green Hydrogen Company"
+      },
+      {
+        "url": "https://nghc.com/about/partners/",
+        "title": "NGHC partners, financial close, and contractor appointments",
+        "published": "2023-06-30",
+        "source_name": "NEOM Green Hydrogen Company"
+      }
+    ],
+    "first_seen": "2023-06-30",
+    "last_seen": "2026-03-26",
+    "progress_note": null,
+    "notes": "The 600 tonnes per day figure is hydrogen output, not steel. This update does not state an investment value or a steel tonnage. Thyssenkrupp Nucera is named for supply of the electrolysis plant (equipment), not as the facility EPC. The $8.4 billion figure is the May 2023 financial close on this page. A different project-cost figure published elsewhere was not used. This item is dated 30 June 2023 because the timeline says notice to proceed was issued in June 2023 and does not give a day. No steel tonnage is stated.",
+    "tonnage_conflict": false
+  },
+  {
+    "id": "saudi-arabia-lucid-amp-2",
+    "project_name": "Lucid AMP-2",
+    "country": "Saudi Arabia",
+    "city": "King Abdullah Economic City",
+    "industrial_zone": null,
+    "owner_developer": "Lucid Group (backed by the Public Investment Fund)",
+    "epc_contractor": null,
+    "package": null,
+    "package_awardee": null,
+    "stage": "operating",
+    "steel_tonnage_tonnes": null,
+    "investment_value": null,
+    "investment_usd": null,
+    "sector": "Automotive",
+    "summary": "Lucid opened AMP-2 in King Abdullah Economic City on 27 September 2023, with semi-knocked-down assembly of up to 5,000 cars a year underway.",
+    "source_url": "https://www.arabnews.com/node/2381571/business-economy",
+    "source_date": "2023-09-27",
+    "sources": [
+      {
+        "url": "https://www.arabnews.com/node/2381571/business-economy",
+        "title": "PIF-backed Lucid opens first international EV plant in Saudi Arabia",
+        "published": "2023-09-27",
+        "source_name": "Arab News"
+      }
+    ],
+    "first_seen": "2023-09-27",
+    "last_seen": "2023-09-27",
+    "progress_note": null,
+    "notes": "The article's dateline is Jeddah and it calls the site near Jeddah; the facility location it states is King Abdullah Economic City. Car-assembly capacity is not steel tonnage. No investment figure is stated.",
+    "tonnage_conflict": false
+  },
+  {
+    "id": "saudi-arabia-advanced-polyolefins-isopropanol",
+    "project_name": "Advanced Polyolefins isopropanol plant",
+    "country": "Saudi Arabia",
+    "city": "Jubail",
+    "industrial_zone": "Jubail Industrial City",
+    "owner_developer": "Advanced Polyolefins Industry Company (subsidiary of Advanced Petrochemical Company)",
+    "epc_contractor": null,
+    "package": "EPC",
+    "package_awardee": "SGC eTEC Co., Ltd. and SGC Arabia Co. Ltd.",
+    "stage": "awarded",
+    "steel_tonnage_tonnes": null,
+    "investment_value": "USD 191,255,000 million",
+    "investment_usd": null,
+    "sector": "Petrochemicals",
+    "summary": "Advanced Polyolefins signed EPC contracts on 17 February 2024 with SGC eTEC and SGC Arabia for a 70,000 ton-a-year isopropanol plant in Jubail Industrial City.",
+    "source_url": "https://www.argaam.com/en/article/articledetail/id/1706591",
+    "source_date": "2024-02-17",
+    "sources": [
+      {
+        "url": "https://www.argaam.com/en/article/articledetail/id/1706591",
+        "title": "Advanced Polyolefins signs EPC contracts for an isopropanol plant in Jubail",
+        "published": "2024-02-17",
+        "source_name": "Argaam"
+      }
+    ],
+    "first_seen": "2024-02-17",
+    "last_seen": "2024-02-17",
+    "progress_note": null,
+    "notes": "The Tadawul table, as relayed by Argaam, prints 'USD 191,255,000 million'. The digits are kept in investment_value and investment_usd is left empty because the unit word is inconsistent. The 70,000 tons are product capacity, not steel. thyssenkrupp Uhde is the technology licensor named in the filing, not the EPC contractor.",
+    "tonnage_conflict": false
+  },
+  {
+    "id": "oman-hyport-duqm",
+    "project_name": "HYPORT Duqm",
+    "country": "Oman",
+    "city": "Duqm",
+    "industrial_zone": "Special Economic Zone at Duqm",
+    "owner_developer": "OQ (25.5%), DEME (25.5%), and bp (agreed 49% stake and operator)",
+    "epc_contractor": null,
+    "package": null,
+    "package_awardee": null,
+    "stage": "design",
+    "steel_tonnage_tonnes": null,
+    "investment_value": null,
+    "investment_usd": null,
+    "sector": "Hydrogen",
+    "summary": "As of 31 July 2024, HYPORT Duqm was in pre-FEED. DEME and OQ had agreed that bp would take 49 percent and operate the Duqm green-hydrogen project.",
+    "source_url": "https://www.deme-group.com/sites/default/files/2024-07/P2024%20HYPORT%20ENERGY%20DUQM%2020240731%20ENG_0.pdf",
+    "source_date": "2024-07-31",
+    "sources": [
+      {
+        "url": "https://www.deme-group.com/sites/default/files/2024-07/P2024%20HYPORT%20ENERGY%20DUQM%2020240731%20ENG_0.pdf",
+        "title": "DEME and OQ agree to bring bp into HYPORT Duqm",
+        "published": "2024-07-31",
+        "source_name": "DEME"
+      }
+    ],
+    "first_seen": "2024-07-31",
+    "last_seen": "2024-07-31",
+    "progress_note": null,
+    "notes": "The release says the bp transaction was expected to complete in the third quarter of 2024; it does not confirm closing. 150 square kilometres is land area, not steel. The 1.3 gigawatt figure is power capacity. No investment and no steel tonnage are stated.",
+    "tonnage_conflict": false
+  }
+]

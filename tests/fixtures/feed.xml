@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Example</title>
+    <item>
+      <title>Jubail chemical plant EPC awarded</title>
+      <link>https://example.com/jubail-epc</link>
+      <pubDate>Mon, 17 Jun 2024 08:00:00 GMT</pubDate>
+      <description>A petrochemical plant EPC contract was awarded in Jubail, Saudi Arabia.</description>
+    </item>
+    <item>
+      <title>Sports roundup</title>
+      <link>https://example.com/sports</link>
+      <pubDate>Tue, 18 Jun 2024 08:00:00 GMT</pubDate>
+      <description>The football club won in Riyadh.</description>
+    </item>
+    <item>
+      <title>Factory equipment tender with no place</title>
+      <link>https://example.com/no-place</link>
+      <pubDate>Wed, 19 Jun 2024 08:00:00 GMT</pubDate>
+      <description>An industrial factory tender was announced.</description>
+    </item>
+  </channel>
+</rss>

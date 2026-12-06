@@ -1,0 +1,69 @@
+# Gulf Project Radar sources.
+# Add or disable feeds without changing code. Collector `type` must be a
+# registered collector (rss, x_search).
+
+http:
+  timeout_seconds: 20
+  user_agent: "GulfProjectRadar/0.1"
+
+filters:
+  # A collected item is kept when its text hits at least one keyword and one place.
+  keywords:
+    - plant
+    - factory
+    - warehouse
+    - epc
+    - refinery
+    - petrochemical
+    - steel
+    - industrial
+    - hydrogen
+    - smelter
+    - ammonia
+    - lng
+  places:
+    - saudi
+    - oman
+    - jubail
+    - yanbu
+    - duqm
+    - sohar
+    - salalah
+    - neom
+    - jeddah
+    - dhahran
+    - ras al
+    - jubail
+    - spark
+  # Records whose extracted country is outside this list are dropped.
+  # A record with no stated country is kept.
+  countries:
+    - Saudi Arabia
+    - Oman
+
+collectors:
+  - type: rss
+    enabled: true
+    # Checked 2026-12-06: these three URLs returned RSS documents.
+    # Zawya project pages are useful primary reporting, but no stable public
+    # RSS document was found at the Zawya URLs tried that day. To include
+    # Zawya, add a feed entry below once you have a working RSS URL.
+    feeds:
+      - name: Arab News
+        url: https://www.arabnews.com/rss.xml
+        enabled: true
+      - name: Saudi Gazette Business
+        url: https://saudigazette.com.sa/rss/business
+        enabled: true
+      - name: Times of Oman
+        url: https://timesofoman.com/feed
+        enabled: true
+
+  - type: x_search
+    enabled: true
+    lookback_days: 7
+    # Optional. Handles without @. Leave empty to search across X.
+    allowed_x_handles: []
+    queries:
+      - "Saudi Arabia (Jubail OR Yanbu OR NEOM OR SPARK) (plant OR factory OR warehouse) (EPC OR construction OR awarded)"
+      - "Oman (Duqm OR Sohar OR Salalah) (plant OR refinery OR factory) (EPC OR construction OR awarded)"

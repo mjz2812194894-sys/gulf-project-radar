@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gulf Project Radar</title>
+  <meta name="description" content="Industrial construction projects in Saudi Arabia and Oman for steel-structure business development.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,680&family=Outfit:wght@380;520;640&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f3eee4;
+      --paper-2: #fffdf8;
+      --ink: #1b242c;
+      --muted: #5e6c74;
+      --line: #e3d8c6;
+      --teal: #0e5c60;
+      --deep: #10262c;
+      --copper: #c4622d;
+      --sand: #efe6d4;
+      --chip: #f7f1e6;
+      --shadow: 0 18px 40px rgba(16, 38, 44, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: Inter, Outfit, "Avenir Next", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 400px at 10% -10%, rgba(196, 98, 45, 0.08), transparent 50%),
+        linear-gradient(180deg, #efe7d8 0%, var(--paper) 280px);
+      min-height: 100vh;
+    }
+    header.top {
+      background: var(--deep);
+      color: #f6f1e7;
+      padding: 28px 32px 22px;
+    }
+    .top-inner, main { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+    .brand {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+    .mark {
+      width: 46px;
+      height: 46px;
+      color: #f3eee4;
+      flex: none;
+    }
+    .brand h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 560;
+      font-size: 34px;
+      letter-spacing: -0.03em;
+      margin: 0;
+      line-height: 1;
+    }
+    .eyebrow {
+      margin: 0 0 6px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 11px;
+      color: #e7b295;
+    }
+    .lede { margin: 8px 0 0; max-width: 62ch; color: #d5ddd8; font-size: 15.5px; line-height: 1.45; }
+    .pill {
+      border: 1px solid rgba(243, 238, 228, 0.35);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #f6f1e7;
+      white-space: nowrap;
+    }
+    .rule { height: 3px; background: linear-gradient(90deg, var(--copper), #e7b295 40%, transparent); }
+    main { padding: 22px 0 64px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: -28px;
+    }
+    .stat {
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .stat b {
+      display: block;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 28px;
+      font-weight: 560;
+      letter-spacing: -0.03em;
+    }
+    .stat span { color: var(--muted); font-size: 13px; }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0 12px;
+      align-items: end;
+    }
+    label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+    input, select, button {
+      font: inherit;
+      color: var(--ink);
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    input[type="search"] { min-width: 220px; }
+    button {
+      background: var(--deep);
+      color: #f6f1e7;
+      cursor: pointer;
+      padding: 9px 14px;
+    }
+    button.ghost { background: transparent; color: var(--ink); }
+    .showing { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+    .table-wrap {
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: auto;
+      box-shadow: var(--shadow);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 860px; }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: #faf6ef;
+      position: sticky;
+      top: 0;
+    }
+    tr.row { cursor: pointer; }
+    tr.row:hover { background: #fbf7f1; }
+    tr.row:focus { outline: 2px solid var(--teal); outline-offset: -2px; }
+    .name { font-weight: 640; }
+    .sub { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+    .stage {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 12px;
+      background: var(--chip);
+      border: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .stage.awarded { background: #f8e7dc; border-color: #efd0c0; }
+    .stage.under { background: #e5f2f1; border-color: #c5e0de; }
+    .stage.operating { background: #e7f3e4; border-color: #c9e4c4; }
+    .stage.design { background: #e7eef8; border-color: #cddaf0; }
+    .stage.tender { background: #f8f0d8; border-color: #ead9a4; }
+    .undisclosed { color: var(--muted); font-style: italic; }
+    a { color: var(--teal); }
+    .empty { padding: 28px; color: var(--muted); }
+    dialog {
+      width: min(640px, calc(100% - 24px));
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 0;
+      background: var(--paper-2);
+      color: var(--ink);
+    }
+    dialog::backdrop { background: rgba(16, 38, 44, 0.45); }
+    .dialog-head, .dialog-body { padding: 18px 20px; }
+    .dialog-head { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); }
+    .dialog-head h2 { font-family: Fraunces, Georgia, serif; font-size: 26px; margin: 0; letter-spacing: -0.03em; }
+    dl { display: grid; grid-template-columns: 160px 1fr; gap: 8px 12px; margin: 0; }
+    dt { color: var(--muted); font-size: 13px; }
+    dd { margin: 0; }
+    footer {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto 40px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    @media (max-width: 800px) {
+      .stats { grid-template-columns: 1fr 1fr; margin-top: 16px; }
+      .brand { flex-direction: column; }
+      header.top { padding: 22px 16px; }
+      .hide-sm { display: none; }
+      dl { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner brand">
+      <div style="display:flex; gap:14px; align-items:flex-start;">
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="24" cy="24" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M24 24 L37 15" stroke="#e08a5d" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="24" cy="24" r="2.2" fill="currentColor"/>
+        </svg>
+        <div>
+          <p class="eyebrow">Saudi Arabia · Oman</p>
+          <h1>Gulf Project Radar</h1>
+          <p class="lede">Industrial plants, factory buildings, and warehouses for steel-structure business development. Each row cites a public source. Steel tonnage stays Undisclosed unless that source stated it.</p>
+        </div>
+      </div>
+      <div class="pill" id="mode-pill">Snapshot</div>
+    </div>
+  </header>
+  <div class="rule"></div>
+  <main>
+    <section class="stats" id="stats"></section>
+    <form class="filters" id="filters">
+      <label>Search
+        <input id="q" type="search" placeholder="Project, owner, contractor">
+      </label>
+      <label>Country
+        <select id="country"></select>
+      </label>
+      <label>Stage
+        <select id="stage"></select>
+      </label>
+      <label>Sector
+        <select id="sector"></select>
+      </label>
+      <label>Sort
+        <select id="sort">
+          <option value="date_desc">Newest source date</option>
+          <option value="date_asc">Oldest source date</option>
+          <option value="name">Project name</option>
+          <option value="steel">Steel tonnage</option>
+          <option value="investment">Investment (USD)</option>
+        </select>
+      </label>
+      <button type="button" class="ghost" id="reset">Reset</button>
+    </form>
+    <p class="showing" id="showing"></p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Project</th>
+            <th>Where</th>
+            <th>Stage</th>
+            <th class="hide-sm">Sector</th>
+            <th>Steel</th>
+            <th>Investment</th>
+            <th>Source</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </main>
+  <footer>
+    <p id="foot"></p>
+  </footer>
+  <dialog id="detail">
+    <div class="dialog-head">
+      <h2 id="detail-title"></h2>
+      <button type="button" id="close-detail">Close</button>
+    </div>
+    <div class="dialog-body">
+      <p id="detail-summary"></p>
+      <dl id="detail-fields"></dl>
+    </div>
+  </dialog>
+  <script>
+    const PROJECTS = [{"id": "saudi-arabia-amiral-petrochemical", "project_name": "Amiral petrochemical complex", "country": "Saudi Arabia", "city": "Jubail", "industrial_zone": "SATORP refinery, Jubail", "owner_developer": "Aramco and TotalEnergies (SATORP refinery expansion)", "epc_contractor": null, "package": "EPC", "package_awardee": "Hyundai Engineering & Construction (mixed-feed cracker and utilities); Maire Tecnimont (polyethylene units and derivatives); Sinopec Engineering (Group) Saudi (tank farm and SATORP integration)", "stage": "under construction", "steel_tonnage_tonnes": null, "investment_value": "$11 billion", "investment_usd": 11000000000, "sector": "Petrochemicals", "summary": "Aramco and TotalEnergies awarded EPC contracts on 24 June 2023 for the $11 billion Amiral petrochemical expansion at the SATORP refinery in Jubail, and the release says construction was starting.", "source_url": "https://www.aramco.com/en/news-media/news/2023/aramco-and-totalenergies-award-contracts-for-$11-billion-amiral-project", "source_date": "2023-06-24", "sources": [{"url": "https://www.aramco.com/en/news-media/news/2023/aramco-and-totalenergies-award-contracts-for-$11-billion-amiral-project", "title": "Aramco and TotalEnergies award contracts for the $11 billion Amiral project", "published": "2023-06-24", "source_name": "Aramco"}, {"url": "https://totalenergies.com/newsroom/aramco-and-totalenergies-award-contracts-11-billion-amiral-project/", "title": "Aramco and TotalEnergies award contracts for $11 billion Amiral project", "published": "2023-06-24", "source_name": "TotalEnergies"}], "first_seen": "2023-06-24", "last_seen": "2023-06-24", "progress_note": null, "notes": "The stored investment is the $11 billion complex figure stated in the release. A further $4 billion is described as expected downstream investment, not as an awarded contract, and is not added. No steel tonnage is stated. Other named awardees were Gulf Consolidated Contractors (transfer pipelines), Mohammed Ali Al-Suwailem Trading and Contracting (industrial support facilities), Mofarreh Marzouq Al Harbi and Partners (site preparation), and Mobarak M. AlSalomi and Partners for Cont. Co (temporary construction facilities). Same award as the Aramco release of the same day. No steel tonnage is stated.", "tonnage_conflict": false}, {"id": "saudi-arabia-jafurah-phase2", "project_name": "Jafurah phase two development", "country": "Saudi Arabia", "city": null, "industrial_zone": "Jafurah, with Riyas natural gas liquids facilities in Jubail", "owner_developer": "Aramco", "epc_contractor": null, "package": null, "package_awardee": null, "stage": "awarded", "steel_tonnage_tonnes": null, "investment_value": "around $12.4 billion (phase-two contracts)", "investment_usd": 12400000000, "sector": "Natural gas", "summary": "Aramco awarded 16 phase-two contracts worth around $12.4 billion on 30 June 2024 for the Jafurah gas development, including the Jafurah Gas Plant expansion and Riyas NGL facilities in Jubail.", "source_url": "https://www.aramco.com/en/news-media/news/2024/aramcos-strategic-gas-expansion-progresses-with-25bn-contract-awards", "source_date": "2024-06-30", "sources": [{"url": "https://www.aramco.com/en/news-media/news/2024/aramcos-strategic-gas-expansion-progresses-with-25bn-contract-awards", "title": "Aramco awards about $12.4 billion of contracts for Jafurah phase two", "published": "2024-06-30", "source_name": "Aramco"}], "first_seen": "2024-06-30", "last_seen": "2024-06-30", "progress_note": null, "notes": "The stored investment is the phase-two contract total. Aramco's statement that lifecycle investment at Jafurah is expected to exceed $100 billion is not stored as this record's investment. Contractors for the 16 contracts were not named. No steel tonnage is stated. Phase one's anticipated start-up timing is a separate statement in the same release and is not the stage of this phase-two award.", "tonnage_conflict": false}, {"id": "saudi-arabia-master-gas-system-phase3", "project_name": "Master Gas System phase three", "country": "Saudi Arabia", "city": null, "industrial_zone": null, "owner_developer": "Aramco", "epc_contractor": null, "package": null, "package_awardee": null, "stage": "awarded", "steel_tonnage_tonnes": null, "investment_value": "around $8.8 billion (phase-three contracts)", "investment_usd": 8800000000, "sector": "Gas infrastructure", "summary": "On 30 June 2024 Aramco awarded 15 lump-sum turnkey contracts worth around $8.8 billion for phase three of the Master Gas System, covering pipelines and 17 gas compression trains.", "source_url": "https://www.aramco.com/en/news-media/news/2024/aramcos-strategic-gas-expansion-progresses-with-25bn-contract-awards", "source_date": "2024-06-30", "sources": [{"url": "https://www.aramco.com/en/news-media/news/2024/aramcos-strategic-gas-expansion-progresses-with-25bn-contract-awards", "title": "Aramco awards about $8.8 billion for Master Gas System phase three", "published": "2024-06-30", "source_name": "Aramco"}], "first_seen": "2024-06-30", "last_seen": "2024-06-30", "progress_note": null, "notes": "Individual contractors were not named. No steel tonnage is stated. The $8.8 billion figure is the combined phase-three award, not the separate Jafurah phase-two total in the same release.", "tonnage_conflict": false}, {"id": "saudi-arabia-ma-aden-third-phosphate-fertilizer", "project_name": "Ma'aden third phosphate fertilizer plant", "country": "Saudi Arabia", "city": null, "industrial_zone": "Ras Al-Khair and Wa'ad Al-Shamal", "owner_developer": "Saudi Arabian Mining Co. (Ma'aden)", "epc_contractor": null, "package": "construction", "package_awardee": "China National Chemical Engineering (general construction at Ras Al-Khair, SR1.22 billion); Sinopec Nanjing Engineering and Construction (Wa'ad Al-Shamal, SR1.36 billion); Tekfen Construction and Installation (Wa'ad Al-Shamal, SR877 million)", "stage": "awarded", "steel_tonnage_tonnes": null, "investment_value": "SR3.45 billion ($921.58 million) for three contracts", "investment_usd": 921580000, "sector": "Mining", "summary": "On 16 January 2025 Arab News reported three Ma'aden contracts worth SR3.45 billion ($921.58 million) for the third phosphate fertilizer plant, split between Ras Al-Khair and Wa'ad Al-Shamal.", "source_url": "https://www.arabnews.com/node/2586671/business-economy", "source_date": "2025-01-16", "sources": [{"url": "https://www.arabnews.com/node/2586671/business-economy", "title": "Saudi Ma'aden awards $921m contracts for its 3rd phosphate fertilizer plant", "published": "2025-01-16", "source_name": "Arab News"}], "first_seen": "2025-01-16", "last_seen": "2025-01-16", "progress_note": null, "notes": "The SR24 billion figure is the 2016 project estimate repeated in the article, not the value of the January 2025 contracts, so it is not stored as the investment. The article's remark that full capacity was initially projected by 2024 is a 2016 projection, not a statement that the plant was operating. The 3 million metric tonnes is phosphate production capacity, not steel. No steel tonnage is stated.", "tonnage_conflict": false}, {"id": "oman-marsa-lng", "project_name": "Marsa LNG", "country": "Oman", "city": "Sohar", "industrial_zone": "Port of Sohar", "owner_developer": "Marsa Liquefied Natural Gas (TotalEnergies 80%, OQ 20%)", "epc_contractor": null, "package": "EPC", "package_awardee": "Technip Energies (LNG plant); CB&I (165,000 m3 LNG tank)", "stage": "awarded", "steel_tonnage_tonnes": null, "investment_value": null, "investment_usd": null, "sector": "LNG", "summary": "TotalEnergies and OQ announced FID on 22 April 2024 for a 1 million tonne-a-year LNG plant at the port of Sohar, with EPC awarded to Technip Energies and the tank to CB&I.", "source_url": "https://totalenergies.com/newsroom/oman-totalenergies-launches-marsa-lng-project-and-deploys-its-multi-energy", "source_date": "2024-04-22", "sources": [{"url": "https://totalenergies.com/newsroom/oman-totalenergies-launches-marsa-lng-project-and-deploys-its-multi-energy", "title": "TotalEnergies and OQ take FID on Marsa LNG in Sohar", "published": "2024-04-22", "source_name": "TotalEnergies"}], "first_seen": "2024-04-22", "last_seen": "2024-04-22", "progress_note": null, "notes": "The TotalEnergies release used here does not state a total investment or a steel tonnage. The 1 million tonne figure is LNG output, not steel. Startup is described as expected in the first quarter of 2028, which is not recorded as an operating status.", "tonnage_conflict": false}, {"id": "oman-duqm-refinery", "project_name": "Duqm Refinery", "country": "Oman", "city": "Duqm", "industrial_zone": "Special Economic Zone at Duqm", "owner_developer": "OQ Group and Kuwait Petroleum International", "epc_contractor": null, "package": null, "package_awardee": null, "stage": "operating", "steel_tonnage_tonnes": null, "investment_value": "capital exceeding 3.5 billion Omani riyals", "investment_usd": null, "sector": "Refining", "summary": "The Duqm Refinery was inaugurated on 7 February 2024. The Foreign Ministry report names OQ and Kuwait Petroleum International as partners and describes a capital exceeding 3.5 billion Omani riyals.", "source_url": "https://www.fm.gov.om/en/1640/", "source_date": "2024-02-07", "sources": [{"url": "https://www.fm.gov.om/en/1640/", "title": "His Majesty opens Duqm refinery in presence of Emir of Kuwait", "published": "2024-02-07", "source_name": "Foreign Ministry of Oman"}], "first_seen": "2024-02-07", "last_seen": "2024-02-07", "progress_note": null, "notes": "The page says the project raises the Sultanate's refining capacity to more than 500,000 barrels per day. That is the Sultanate's capacity, not a stated nameplate for this refinery, so it is not stored as plant capacity. No US dollar figure and no steel tonnage are stated. The page is an unofficial English version of an Arabic report.", "tonnage_conflict": false}, {"id": "oman-marafiq-duqm-utilities", "project_name": "Marafiq Duqm utilities", "country": "Oman", "city": "Duqm", "industrial_zone": "Special Economic Zone at Duqm", "owner_developer": "Marafiq", "epc_contractor": null, "package": null, "package_awardee": null, "stage": "operating", "steel_tonnage_tonnes": null, "investment_value": "196 million Omani riyals", "investment_usd": null, "sector": "Utilities", "summary": "The Foreign Ministry report says the Marafiq energy and water project for the Duqm Refinery was complete at the 7 February 2024 opening, with an investment of 196 million Omani riyals.", "source_url": "https://www.fm.gov.om/en/1640/", "source_date": "2024-02-07", "sources": [{"url": "https://www.fm.gov.om/en/1640/", "title": "Marafiq utilities project completed alongside the Duqm Refinery opening", "published": "2024-02-07", "source_name": "Foreign Ministry of Oman"}], "first_seen": "2024-02-07", "last_seen": "2024-02-07", "progress_note": null, "notes": "No EPC contractor, US dollar figure, or steel tonnage is stated on this page.", "tonnage_conflict": false}, {"id": "oman-ras-markaz-oil-storage", "project_name": "Ras Markaz oil storage", "country": "Oman", "city": "Ras Markaz", "industrial_zone": null, "owner_developer": "Omani Tank Company", "epc_contractor": null, "package": null, "package_awardee": null, "stage": "operating", "steel_tonnage_tonnes": null, "investment_value": "200 million Omani riyals", "investment_usd": null, "sector": "Storage", "summary": "The Foreign Ministry report says the Omani Tank Company oil-storage project at Ras Markaz was complete at the refinery opening, with an investment of 200 million Omani riyals.", "source_url": "https://www.fm.gov.om/en/1640/", "source_date": "2024-02-07", "sources": [{"url": "https://www.fm.gov.om/en/1640/", "title": "Omani Tank Company storage project at Ras Markaz completed with the refinery opening", "published": "2024-02-07", "source_name": "Foreign Ministry of Oman"}], "first_seen": "2024-02-07", "last_seen": "2024-02-07", "progress_note": null, "notes": "No EPC contractor, US dollar figure, or steel tonnage is stated. The page uses the singular 'Omani Riyal'.", "tonnage_conflict": false}, {"id": "saudi-arabia-neom-green-hydrogen", "project_name": "NEOM Green Hydrogen plant", "country": "Saudi Arabia", "city": null, "industrial_zone": "Oxagon, NEOM", "owner_developer": "NEOM Green Hydrogen Company (joint venture of ACWA Power, Air Products, and NEOM)", "epc_contractor": "Air Products", "package": "EPC", "package_awardee": "Air Products (notice to proceed in June 2023 for the hydrogen facility); Larsen & Toubro (power transmission and generation, December 2022)", "stage": "under construction", "steel_tonnage_tonnes": null, "investment_value": "$8.4 billion (financial close, May 2023)", "investment_usd": 8400000000, "sector": "Hydrogen", "summary": "On 26 March 2026 NGHC said the green hydrogen plant at Oxagon had reached 90 percent overall construction completion, with first green ammonia still planned for 2027.", "source_url": "https://nghc.com/news/worlds-largest-green-hydrogen-plant-achieves-90-overall-construction-completion-across-all-sites/", "source_date": "2026-03-26", "sources": [{"url": "https://nghc.com/news/worlds-largest-green-hydrogen-plant-achieves-90-overall-construction-completion-across-all-sites/", "title": "NEOM green hydrogen plant reaches 90 percent construction completion", "published": "2026-03-26", "source_name": "NEOM Green Hydrogen Company"}, {"url": "https://nghc.com/about/partners/", "title": "NGHC partners, financial close, and contractor appointments", "published": "2023-06-30", "source_name": "NEOM Green Hydrogen Company"}], "first_seen": "2023-06-30", "last_seen": "2026-03-26", "progress_note": "90 percent overall construction completion as of 26 March 2026; renewable generation assets about 95 percent complete; first green ammonia planned for 2027.", "notes": "The 600 tonnes per day figure is hydrogen output, not steel. This update does not state an investment value or a steel tonnage. Thyssenkrupp Nucera is named for supply of the electrolysis plant (equipment), not as the facility EPC. The $8.4 billion figure is the May 2023 financial close on this page. A different project-cost figure published elsewhere was not used. This item is dated 30 June 2023 because the timeline says notice to proceed was issued in June 2023 and does not give a day. No steel tonnage is stated.", "tonnage_conflict": false}, {"id": "saudi-arabia-lucid-amp-2", "project_name": "Lucid AMP-2", "country": "Saudi Arabia", "city": "King Abdullah Economic City", "industrial_zone": null, "owner_developer": "Lucid Group (backed by the Public Investment Fund)", "epc_contractor": null, "package": null, "package_awardee": null, "stage": "operating", "steel_tonnage_tonnes": null, "investment_value": null, "investment_usd": null, "sector": "Automotive", "summary": "Lucid opened AMP-2 in King Abdullah Economic City on 27 September 2023, with semi-knocked-down assembly of up to 5,000 cars a year underway.", "source_url": "https://www.arabnews.com/node/2381571/business-economy", "source_date": "2023-09-27", "sources": [{"url": "https://www.arabnews.com/node/2381571/business-economy", "title": "PIF-backed Lucid opens first international EV plant in Saudi Arabia", "published": "2023-09-27", "source_name": "Arab News"}], "first_seen": "2023-09-27", "last_seen": "2023-09-27", "progress_note": null, "notes": "The article's dateline is Jeddah and it calls the site near Jeddah; the facility location it states is King Abdullah Economic City. Car-assembly capacity is not steel tonnage. No investment figure is stated.", "tonnage_conflict": false}, {"id": "saudi-arabia-ceer-electric-vehicle-manufacturing", "project_name": "Ceer Electric Vehicle Manufacturing Complex", "country": "Saudi Arabia", "city": "King Abdullah Economic City", "industrial_zone": null, "owner_developer": "Ceer (joint venture between PIF and Foxconn)", "epc_contractor": null, "package": "construction", "package_awardee": "Modern Building Leaders (MBL)", "stage": "under construction", "steel_tonnage_tonnes": null, "investment_value": "SAR 5 billion (USD 1.3 billion) construction contract", "investment_usd": 1300000000, "sector": "Automotive", "summary": "On 7 March 2024 Ceer awarded Modern Building Leaders a SAR 5 billion (USD 1.3 billion) contract to build its electric-vehicle complex in King Abdullah Economic City, and described construction as beginning.", "source_url": "https://www.pif.gov.sa/en/news-and-insights/newswire/2024/ceer-awards-construction-contract-to-build-its-electric-car-complex-in-saudi-arabia/", "source_date": "2024-03-07", "sources": [{"url": "https://www.pif.gov.sa/en/news-and-insights/newswire/2024/ceer-awards-construction-contract-to-build-its-electric-car-complex-in-saudi-arabia/", "title": "Ceer awards construction contract for its electric car complex in King Abdullah Economic City", "published": "2024-03-07", "source_name": "Public Investment Fund"}], "first_seen": "2024-03-07", "last_seen": "2024-03-07", "progress_note": null, "notes": "The USD 1.3 billion figure is the source's own statement of the construction-contract value, alongside SAR 5 billion. The stated areas are not steel tonnage. BMW is named as a component technology provider, not as the builder. No steel tonnage is stated.", "tonnage_conflict": false}, {"id": "saudi-arabia-bahri-bonded-zone", "project_name": "Bahri Bonded Zone", "country": "Saudi Arabia", "city": "Jeddah", "industrial_zone": "Jeddah Islamic Port", "owner_developer": "Bahri Logistics Company", "epc_contractor": null, "package": "steel structure", "package_awardee": "Zamil Steel Pre-Engineered Buildings Company", "stage": "awarded", "steel_tonnage_tonnes": null, "investment_value": null, "investment_usd": null, "sector": "Logistics", "summary": "On 27 February 2024 Zamil Steel was awarded the pre-engineered steel building for the Bahri Bonded Zone warehouse at Jeddah Islamic Port, about 37,000 square meters.", "source_url": "https://www.saudigulfprojects.com/2024/02/zamil-steel-awarded-significant-contract-from-bahri-logistics-company/", "source_date": "2024-02-27", "sources": [{"url": "https://www.saudigulfprojects.com/2024/02/zamil-steel-awarded-significant-contract-from-bahri-logistics-company/", "title": "Zamil Steel awarded a pre-engineered building for the Bahri Bonded Zone", "published": "2024-02-27", "source_name": "SaudiGulf Projects"}], "first_seen": "2024-02-27", "last_seen": "2024-02-27", "progress_note": null, "notes": "The source states floor area and does not state steel tonnage, so tonnage is empty. It also does not state a contract value. The September 2024 delivery date is the company's stated intention in the article, not a confirmed completion.", "tonnage_conflict": false}, {"id": "saudi-arabia-advanced-polyolefins-isopropanol", "project_name": "Advanced Polyolefins isopropanol plant", "country": "Saudi Arabia", "city": "Jubail", "industrial_zone": "Jubail Industrial City", "owner_developer": "Advanced Polyolefins Industry Company (subsidiary of Advanced Petrochemical Company)", "epc_contractor": null, "package": "EPC", "package_awardee": "SGC eTEC Co., Ltd. and SGC Arabia Co. Ltd.", "stage": "awarded", "steel_tonnage_tonnes": null, "investment_value": "USD 191,255,000 million", "investment_usd": null, "sector": "Petrochemicals", "summary": "Advanced Polyolefins signed EPC contracts on 17 February 2024 with SGC eTEC and SGC Arabia for a 70,000 ton-a-year isopropanol plant in Jubail Industrial City.", "source_url": "https://www.argaam.com/en/article/articledetail/id/1706591", "source_date": "2024-02-17", "sources": [{"url": "https://www.argaam.com/en/article/articledetail/id/1706591", "title": "Advanced Polyolefins signs EPC contracts for an isopropanol plant in Jubail", "published": "2024-02-17", "source_name": "Argaam"}], "first_seen": "2024-02-17", "last_seen": "2024-02-17", "progress_note": null, "notes": "The Tadawul table, as relayed by Argaam, prints 'USD 191,255,000 million'. The digits are kept in investment_value and investment_usd is left empty because the unit word is inconsistent. The 70,000 tons are product capacity, not steel. thyssenkrupp Uhde is the technology licensor named in the filing, not the EPC contractor.", "tonnage_conflict": false}, {"id": "oman-hyport-duqm", "project_name": "HYPORT Duqm", "country": "Oman", "city": "Duqm", "industrial_zone": "Special Economic Zone at Duqm", "owner_developer": "OQ (25.5%), DEME (25.5%), and bp (agreed 49% stake and operator)", "epc_contractor": null, "package": null, "package_awardee": null, "stage": "design", "steel_tonnage_tonnes": null, "investment_value": null, "investment_usd": null, "sector": "Hydrogen", "summary": "As of 31 July 2024, HYPORT Duqm was in pre-FEED. DEME and OQ had agreed that bp would take 49 percent and operate the Duqm green-hydrogen project.", "source_url": "https://www.deme-group.com/sites/default/files/2024-07/P2024%20HYPORT%20ENERGY%20DUQM%2020240731%20ENG_0.pdf", "source_date": "2024-07-31", "sources": [{"url": "https://www.deme-group.com/sites/default/files/2024-07/P2024%20HYPORT%20ENERGY%20DUQM%2020240731%20ENG_0.pdf", "title": "DEME and OQ agree to bring bp into HYPORT Duqm", "published": "2024-07-31", "source_name": "DEME"}], "first_seen": "2024-07-31", "last_seen": "2024-07-31", "progress_note": null, "notes": "The release says the bp transaction was expected to complete in the third quarter of 2024; it does not confirm closing. 150 square kilometres is land area, not steel. The 1.3 gigawatt figure is power capacity. No investment and no steel tonnage are stated.", "tonnage_conflict": false}, {"id": "unspecified-sipchem-eva", "project_name": "Sipchem EVA plant expansion", "country": null, "city": null, "industrial_zone": null, "owner_developer": "Sahara International Petrochemical Co. (Sipchem)", "epc_contractor": null, "package": "EPC", "package_awardee": "SGC E&C Co. Ltd. and SGC Arabia Co. Ltd.", "stage": "awarded", "steel_tonnage_tonnes": null, "investment_value": "$187 million (SAR 701.25 million)", "investment_usd": 187000000, "sector": "Petrochemicals", "summary": "Argaam reported a Tadawul statement that Sipchem awarded SGC E&C and SGC Arabia a $187 million EPC contract to expand its EVA plant by 70,000 tons a year.", "source_url": "https://www.argaam.com/en/article/articledetail/id/1738238", "source_date": "2024-07-02", "sources": [{"url": "https://www.argaam.com/en/article/articledetail/id/1738238", "title": "Sipchem awards an EPC contract to expand its EVA plant", "published": "2024-07-02", "source_name": "Argaam"}], "first_seen": "2024-07-02", "last_seen": "2024-07-02", "progress_note": null, "notes": "The cited Argaam report does not state the country, city, or industrial zone, so those fields are empty. The headline rounds the riyal amount to SAR 701.2 million; the body, which is followed here, says SAR 701.25 million and $187 million. The tonnage is EVA output, not steel.", "tonnage_conflict": false}, {"id": "saudi-arabia-chemanol-methanol", "project_name": "Chemanol methanol plant expansion", "country": "Saudi Arabia", "city": "Jubail", "industrial_zone": "Jubail Industrial City", "owner_developer": "Chemanol", "epc_contractor": "McDermott", "package": "EPC", "package_awardee": "McDermott", "stage": "awarded", "steel_tonnage_tonnes": null, "investment_value": null, "investment_usd": null, "sector": "Petrochemicals", "summary": "Global Flow Control reported on 19 September 2024 that Chemanol awarded McDermott EPC-related services for its Jubail methanol-plant expansion, with no value disclosed.", "source_url": "https://globalflowcontrol.com/newsroom/chemanol-awards-methanol-plant-expansion-contract-to-mcdermott/", "source_date": "2024-09-19", "sources": [{"url": "https://globalflowcontrol.com/newsroom/chemanol-awards-methanol-plant-expansion-contract-to-mcdermott/", "title": "Chemanol awards methanol-plant expansion work in Jubail to McDermott", "published": "2024-09-19", "source_name": "Global Flow Control"}], "first_seen": "2024-09-19", "last_seen": "2024-09-19", "progress_note": null, "notes": "The contract value was not disclosed, so investment is empty. The report describes EPC-related services and earlier engineering and cost estimation, not a stated steel tonnage. Completion in the fourth quarter of 2027 is the expectation in the report, not an operating status.", "tonnage_conflict": false}];
+    const META = {"demo": true, "generated": "2026-12-06", "count": 16, "stages": ["announced", "land agreement", "design", "tender", "awarded", "under construction", "operating"]};
+
+    const $ = (id) => document.getElementById(id);
+
+    function stageClass(stage) {
+      if (!stage) return "stage";
+      if (stage === "under construction") return "stage under";
+      return "stage " + stage.split(" ")[0];
+    }
+
+    function where(p) {
+      return [p.city, p.industrial_zone].filter(Boolean).join(" · ") || "—";
+    }
+
+    function steel(p) {
+      if (p.steel_tonnage_tonnes == null) return { text: "Undisclosed", muted: true };
+      const n = Number(p.steel_tonnage_tonnes);
+      const text = (n >= 100 ? n.toLocaleString("en-US", { maximumFractionDigits: 0 }) : String(n)) + " t";
+      return { text, muted: false };
+    }
+
+    function money(p) {
+      return p.investment_value || "—";
+    }
+
+    function unique(values) {
+      return [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b));
+    }
+
+    function fillSelect(select, values, allLabel) {
+      select.innerHTML = "";
+      const all = document.createElement("option");
+      all.value = "";
+      all.textContent = allLabel;
+      select.appendChild(all);
+      values.forEach((value) => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = value;
+        select.appendChild(option);
+      });
+    }
+
+    function sorter(kind) {
+      const dateKey = (p) => p.source_date || "";
+      if (kind === "date_asc") return (a, b) => dateKey(a).localeCompare(dateKey(b));
+      if (kind === "name") return (a, b) => a.project_name.localeCompare(b.project_name);
+      if (kind === "steel") return (a, b) => {
+        const av = a.steel_tonnage_tonnes;
+        const bv = b.steel_tonnage_tonnes;
+        if (av == null && bv == null) return dateKey(b).localeCompare(dateKey(a));
+        if (av == null) return 1;
+        if (bv == null) return -1;
+        return bv - av;
+      };
+      if (kind === "investment") return (a, b) => {
+        const av = a.investment_usd;
+        const bv = b.investment_usd;
+        if (av == null && bv == null) return dateKey(b).localeCompare(dateKey(a));
+        if (av == null) return 1;
+        if (bv == null) return -1;
+        return bv - av;
+      };
+      return (a, b) => dateKey(b).localeCompare(dateKey(a));
+    }
+
+    function render(rows) {
+      const body = $("rows");
+      body.innerHTML = "";
+      if (!rows.length) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = '<td class="empty" colspan="7">No projects match these filters.</td>';
+        body.appendChild(tr);
+      } else {
+        rows.forEach((project) => {
+          const tr = document.createElement("tr");
+          tr.className = "row";
+          tr.tabIndex = 0;
+          const weight = steel(project);
+          const steelHtml = weight.muted
+            ? '<span class="undisclosed">Undisclosed</span>'
+            : weight.text;
+          tr.innerHTML = `
+            <td><span class="name"></span><span class="sub"></span></td>
+            <td></td>
+            <td><span class="${stageClass(project.stage)}"></span></td>
+            <td class="hide-sm"></td>
+            <td>${steelHtml}</td>
+            <td></td>
+            <td><a target="_blank" rel="noopener noreferrer">Source</a><span class="sub"></span></td>`;
+          tr.children[0].querySelector(".name").textContent = project.project_name;
+          tr.children[0].querySelector(".sub").textContent = project.owner_developer || "";
+          tr.children[1].textContent = where(project);
+          tr.children[2].querySelector("span").textContent = project.stage || "—";
+          tr.children[3].textContent = project.sector || "—";
+          tr.children[5].textContent = money(project);
+          const link = tr.children[6].querySelector("a");
+          link.href = project.source_url;
+          link.addEventListener("click", (event) => event.stopPropagation());
+          tr.children[6].querySelector(".sub").textContent = project.source_date || "";
+          tr.addEventListener("click", () => openDetail(project));
+          tr.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") openDetail(project);
+          });
+          body.appendChild(tr);
+        });
+      }
+      $("showing").textContent = `Showing ${rows.length} of ${PROJECTS.length} projects`;
+    }
+
+    function currentRows() {
+      const q = $("q").value.trim().toLowerCase();
+      const country = $("country").value;
+      const stage = $("stage").value;
+      const sector = $("sector").value;
+      const rows = PROJECTS.filter((project) => {
+        if (country && (project.country || "Unspecified") !== country) return false;
+        if (stage && project.stage !== stage) return false;
+        if (sector && project.sector !== sector) return false;
+        if (!q) return true;
+        const blob = [
+          project.project_name, project.country, project.city, project.industrial_zone,
+          project.owner_developer, project.epc_contractor, project.package_awardee,
+          project.sector, project.summary, project.notes
+        ].join(" ").toLowerCase();
+        return blob.includes(q);
+      });
+      rows.sort(sorter($("sort").value));
+      return rows;
+    }
+
+    function apply() { render(currentRows()); }
+
+    function field(label, value) {
+      const dt = document.createElement("dt");
+      dt.textContent = label;
+      const dd = document.createElement("dd");
+      dd.textContent = value || "—";
+      return [dt, dd];
+    }
+
+    function openDetail(project) {
+      $("detail-title").textContent = project.project_name;
+      $("detail-summary").textContent = project.summary || "";
+      const dl = $("detail-fields");
+      dl.innerHTML = "";
+      const weight = steel(project);
+      const pairs = [
+        ["Country", project.country],
+        ["City", project.city],
+        ["Industrial zone", project.industrial_zone],
+        ["Owner / developer", project.owner_developer],
+        ["EPC / main contractor", project.epc_contractor],
+        ["Package", project.package],
+        ["Package awardee", project.package_awardee],
+        ["Stage", project.stage],
+        ["Steel tonnage", weight.muted ? "Undisclosed" : weight.text],
+        ["Investment", project.investment_value],
+        ["Sector", project.sector],
+        ["Progress", project.progress_note],
+        ["Source date", project.source_date],
+        ["Notes", project.notes],
+      ];
+      pairs.forEach(([label, value]) => {
+        if ((label === "Progress" || label === "Notes") && !value) return;
+        field(label, value).forEach((node) => dl.appendChild(node));
+      });
+      const dt = document.createElement("dt");
+      dt.textContent = "Sources";
+      const dd = document.createElement("dd");
+      (project.sources || [{ url: project.source_url, title: "Source" }]).forEach((source) => {
+        const a = document.createElement("a");
+        a.href = source.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = source.title || source.source_name || source.url;
+        dd.appendChild(a);
+        dd.appendChild(document.createElement("br"));
+      });
+      dl.appendChild(dt);
+      dl.appendChild(dd);
+      $("detail").showModal();
+    }
+
+    function stats() {
+      const countries = unique(PROJECTS.map((p) => p.country)).length;
+      const disclosed = PROJECTS.filter((p) => p.steel_tonnage_tonnes != null);
+      const tonnes = disclosed.reduce((sum, p) => sum + Number(p.steel_tonnage_tonnes), 0);
+      const newest = PROJECTS.map((p) => p.source_date || "").sort().at(-1) || "—";
+      const cards = [
+        [String(PROJECTS.length), "Tracked projects"],
+        [String(countries), "Countries with a stated location"],
+        [disclosed.length ? tonnes.toLocaleString("en-US") + " t" : "None stated", "Disclosed steel tonnage"],
+        [newest, "Newest source date"],
+      ];
+      $("stats").innerHTML = cards.map(([value, label]) =>
+        `<article class="stat"><b></b><span></span></article>`
+      ).join("");
+      [...$("stats").children].forEach((card, index) => {
+        card.querySelector("b").textContent = cards[index][0];
+        card.querySelector("span").textContent = cards[index][1];
+      });
+    }
+
+    $("mode-pill").textContent = META.demo ? "Demo snapshot" : "Live extract";
+    $("foot").textContent = META.demo
+      ? `Demo data is a snapshot of public reports, replayed without calling the Grok API. Generated ${META.generated}. Steel tonnage is Undisclosed wherever the cited source did not state a steel weight. Junzhe Ma.`
+      : `Generated ${META.generated} from a Grok extraction. Steel tonnage is Undisclosed wherever the cited source did not state a steel weight. Junzhe Ma.`;
+
+    const countries = unique(PROJECTS.map((p) => p.country || "Unspecified"));
+    fillSelect($("country"), countries, "All countries");
+    fillSelect($("stage"), META.stages, "All stages");
+    fillSelect($("sector"), unique(PROJECTS.map((p) => p.sector)), "All sectors");
+    ["q", "country", "stage", "sector", "sort"].forEach((id) => $(id).addEventListener("input", apply));
+    $("reset").addEventListener("click", () => {
+      $("q").value = "";
+      $("country").value = "";
+      $("stage").value = "";
+      $("sector").value = "";
+      $("sort").value = "date_desc";
+      apply();
+    });
+    $("close-detail").addEventListener("click", () => $("detail").close());
+    stats();
+    apply();
+  </script>
+</body>
+</html>

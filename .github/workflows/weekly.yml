@@ -1,0 +1,37 @@
+name: Weekly radar
+
+on:
+  schedule:
+    # Monday 05:00 UTC
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install -e .
+      - name: Collect, extract, digest, and build the site
+        env:
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          XAI_BASE_URL: https://api.x.ai/v1
+          XAI_MODEL: grok-4.7
+        run: |
+          if [ -n "$XAI_API_KEY" ]; then
+            radar pipeline --live
+          else
+            echo "XAI_API_KEY is not set; running the bundled demo snapshot."
+            radar pipeline --demo
+          fi
+      - name: Upload digest and dashboard
+        uses: actions/upload-artifact@v4
+        with:
+          name: gulf-project-radar
+          path: |
+            digests/**
+            docs/index.html

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gulf Project Radar</title>
+  <meta name="description" content="Industrial construction projects in Saudi Arabia and Oman for steel-structure business development.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,680&family=Outfit:wght@380;520;640&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f3eee4;
+      --paper-2: #fffdf8;
+      --ink: #1b242c;
+      --muted: #5e6c74;
+      --line: #e3d8c6;
+      --teal: #0e5c60;
+      --deep: #10262c;
+      --copper: #c4622d;
+      --sand: #efe6d4;
+      --chip: #f7f1e6;
+      --shadow: 0 18px 40px rgba(16, 38, 44, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: Inter, Outfit, "Avenir Next", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 400px at 10% -10%, rgba(196, 98, 45, 0.08), transparent 50%),
+        linear-gradient(180deg, #efe7d8 0%, var(--paper) 280px);
+      min-height: 100vh;
+    }
+    header.top {
+      background: var(--deep);
+      color: #f6f1e7;
+      padding: 28px 32px 22px;
+    }
+    .top-inner, main { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+    .brand {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+    .mark {
+      width: 46px;
+      height: 46px;
+      color: #f3eee4;
+      flex: none;
+    }
+    .brand h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 560;
+      font-size: 34px;
+      letter-spacing: -0.03em;
+      margin: 0;
+      line-height: 1;
+    }
+    .eyebrow {
+      margin: 0 0 6px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 11px;
+      color: #e7b295;
+    }
+    .lede { margin: 8px 0 0; max-width: 62ch; color: #d5ddd8; font-size: 15.5px; line-height: 1.45; }
+    .pill {
+      border: 1px solid rgba(243, 238, 228, 0.35);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #f6f1e7;
+      white-space: nowrap;
+    }
+    .rule { height: 3px; background: linear-gradient(90deg, var(--copper), #e7b295 40%, transparent); }
+    main { padding: 22px 0 64px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: -28px;
+    }
+    .stat {
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .stat b {
+      display: block;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 28px;
+      font-weight: 560;
+      letter-spacing: -0.03em;
+    }
+    .stat span { color: var(--muted); font-size: 13px; }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0 12px;
+      align-items: end;
+    }
+    label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+    input, select, button {
+      font: inherit;
+      color: var(--ink);
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    input[type="search"] { min-width: 220px; }
+    button {
+      background: var(--deep);
+      color: #f6f1e7;
+      cursor: pointer;
+      padding: 9px 14px;
+    }
+    button.ghost { background: transparent; color: var(--ink); }
+    .showing { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+    .table-wrap {
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: auto;
+      box-shadow: var(--shadow);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 860px; }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: #faf6ef;
+      position: sticky;
+      top: 0;
+    }
+    tr.row { cursor: pointer; }
+    tr.row:hover { background: #fbf7f1; }
+    tr.row:focus { outline: 2px solid var(--teal); outline-offset: -2px; }
+    .name { font-weight: 640; }
+    .sub { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+    .stage {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 12px;
+      background: var(--chip);
+      border: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .stage.awarded { background: #f8e7dc; border-color: #efd0c0; }
+    .stage.under { background: #e5f2f1; border-color: #c5e0de; }
+    .stage.operating { background: #e7f3e4; border-color: #c9e4c4; }
+    .stage.design { background: #e7eef8; border-color: #cddaf0; }
+    .stage.tender { background: #f8f0d8; border-color: #ead9a4; }
+    .undisclosed { color: var(--muted); font-style: italic; }
+    a { color: var(--teal); }
+    .empty { padding: 28px; color: var(--muted); }
+    dialog {
+      width: min(640px, calc(100% - 24px));
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 0;
+      background: var(--paper-2);
+      color: var(--ink);
+    }
+    dialog::backdrop { background: rgba(16, 38, 44, 0.45); }
+    .dialog-head, .dialog-body { padding: 18px 20px; }
+    .dialog-head { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); }
+    .dialog-head h2 { font-family: Fraunces, Georgia, serif; font-size: 26px; margin: 0; letter-spacing: -0.03em; }
+    dl { display: grid; grid-template-columns: 160px 1fr; gap: 8px 12px; margin: 0; }
+    dt { color: var(--muted); font-size: 13px; }
+    dd { margin: 0; }
+    footer {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto 40px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    @media (max-width: 800px) {
+      .stats { grid-template-columns: 1fr 1fr; margin-top: 16px; }
+      .brand { flex-direction: column; }
+      header.top { padding: 22px 16px; }
+      .hide-sm { display: none; }
+      dl { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner brand">
+      <div style="display:flex; gap:14px; align-items:flex-start;">
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="24" cy="24" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M24 24 L37 15" stroke="#e08a5d" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="24" cy="24" r="2.2" fill="currentColor"/>
+        </svg>
+        <div>
+          <p class="eyebrow">Saudi Arabia · Oman</p>
+          <h1>Gulf Project Radar</h1>
+          <p class="lede">Industrial plants, factory buildings, and warehouses for steel-structure business development. Each row cites a public source. Steel tonnage stays Undisclosed unless that source stated it.</p>
+        </div>
+      </div>
+      <div class="pill" id="mode-pill">Snapshot</div>
+    </div>
+  </header>
+  <div class="rule"></div>
+  <main>
+    <section class="stats" id="stats"></section>
+    <form class="filters" id="filters">
+      <label>Search
+        <input id="q" type="search" placeholder="Project, owner, contractor">
+      </label>
+      <label>Country
+        <select id="country"></select>
+      </label>
+      <label>Stage
+        <select id="stage"></select>
+      </label>
+      <label>Sector
+        <select id="sector"></select>
+      </label>
+      <label>Sort
+        <select id="sort">
+          <option value="date_desc">Newest source date</option>
+          <option value="date_asc">Oldest source date</option>
+          <option value="name">Project name</option>
+          <option value="steel">Steel tonnage</option>
+          <option value="investment">Investment (USD)</option>
+        </select>
+      </label>
+      <button type="button" class="ghost" id="reset">Reset</button>
+    </form>
+    <p class="showing" id="showing"></p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Project</th>
+            <th>Where</th>
+            <th>Stage</th>
+            <th class="hide-sm">Sector</th>
+            <th>Steel</th>
+            <th>Investment</th>
+            <th>Source</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </main>
+  <footer>
+    <p id="foot"></p>
+  </footer>
+  <dialog id="detail">
+    <div class="dialog-head">
+      <h2 id="detail-title"></h2>
+      <button type="button" id="close-detail">Close</button>
+    </div>
+    <div class="dialog-body">
+      <p id="detail-summary"></p>
+      <dl id="detail-fields"></dl>
+    </div>
+  </dialog>
+  <script>
+    const PROJECTS = /*__DATA__*/ null;
+    const META = /*__META__*/ null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function stageClass(stage) {
+      if (!stage) return "stage";
+      if (stage === "under construction") return "stage under";
+      return "stage " + stage.split(" ")[0];
+    }
+
+    function where(p) {
+      return [p.city, p.industrial_zone].filter(Boolean).join(" · ") || "—";
+    }
+
+    function steel(p) {
+      if (p.steel_tonnage_tonnes == null) return { text: "Undisclosed", muted: true };
+      const n = Number(p.steel_tonnage_tonnes);
+      const text = (n >= 100 ? n.toLocaleString("en-US", { maximumFractionDigits: 0 }) : String(n)) + " t";
+      return { text, muted: false };
+    }
+
+    function money(p) {
+      return p.investment_value || "—";
+    }
+
+    function unique(values) {
+      return [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b));
+    }
+
+    function fillSelect(select, values, allLabel) {
+      select.innerHTML = "";
+      const all = document.createElement("option");
+      all.value = "";
+      all.textContent = allLabel;
+      select.appendChild(all);
+      values.forEach((value) => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = value;
+        select.appendChild(option);
+      });
+    }
+
+    function sorter(kind) {
+      const dateKey = (p) => p.source_date || "";
+      if (kind === "date_asc") return (a, b) => dateKey(a).localeCompare(dateKey(b));
+      if (kind === "name") return (a, b) => a.project_name.localeCompare(b.project_name);
+      if (kind === "steel") return (a, b) => {
+        const av = a.steel_tonnage_tonnes;
+        const bv = b.steel_tonnage_tonnes;
+        if (av == null && bv == null) return dateKey(b).localeCompare(dateKey(a));
+        if (av == null) return 1;
+        if (bv == null) return -1;
+        return bv - av;
+      };
+      if (kind === "investment") return (a, b) => {
+        const av = a.investment_usd;
+        const bv = b.investment_usd;
+        if (av == null && bv == null) return dateKey(b).localeCompare(dateKey(a));
+        if (av == null) return 1;
+        if (bv == null) return -1;
+        return bv - av;
+      };
+      return (a, b) => dateKey(b).localeCompare(dateKey(a));
+    }
+
+    function render(rows) {
+      const body = $("rows");
+      body.innerHTML = "";
+      if (!rows.length) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = '<td class="empty" colspan="7">No projects match these filters.</td>';
+        body.appendChild(tr);
+      } else {
+        rows.forEach((project) => {
+          const tr = document.createElement("tr");
+          tr.className = "row";
+          tr.tabIndex = 0;
+          const weight = steel(project);
+          const steelHtml = weight.muted
+            ? '<span class="undisclosed">Undisclosed</span>'
+            : weight.text;
+          tr.innerHTML = `
+            <td><span class="name"></span><span class="sub"></span></td>
+            <td></td>
+            <td><span class="${stageClass(project.stage)}"></span></td>
+            <td class="hide-sm"></td>
+            <td>${steelHtml}</td>
+            <td></td>
+            <td><a target="_blank" rel="noopener noreferrer">Source</a><span class="sub"></span></td>`;
+          tr.children[0].querySelector(".name").textContent = project.project_name;
+          tr.children[0].querySelector(".sub").textContent = project.owner_developer || "";
+          tr.children[1].textContent = where(project);
+          tr.children[2].querySelector("span").textContent = project.stage || "—";
+          tr.children[3].textContent = project.sector || "—";
+          tr.children[5].textContent = money(project);
+          const link = tr.children[6].querySelector("a");
+          link.href = project.source_url;
+          link.addEventListener("click", (event) => event.stopPropagation());
+          tr.children[6].querySelector(".sub").textContent = project.source_date || "";
+          tr.addEventListener("click", () => openDetail(project));
+          tr.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") openDetail(project);
+          });
+          body.appendChild(tr);
+        });
+      }
+      $("showing").textContent = `Showing ${rows.length} of ${PROJECTS.length} projects`;
+    }
+
+    function currentRows() {
+      const q = $("q").value.trim().toLowerCase();
+      const country = $("country").value;
+      const stage = $("stage").value;
+      const sector = $("sector").value;
+      const rows = PROJECTS.filter((project) => {
+        if (country && (project.country || "Unspecified") !== country) return false;
+        if (stage && project.stage !== stage) return false;
+        if (sector && project.sector !== sector) return false;
+        if (!q) return true;
+        const blob = [
+          project.project_name, project.country, project.city, project.industrial_zone,
+          project.owner_developer, project.epc_contractor, project.package_awardee,
+          project.sector, project.summary, project.notes
+        ].join(" ").toLowerCase();
+        return blob.includes(q);
+      });
+      rows.sort(sorter($("sort").value));
+      return rows;
+    }
+
+    function apply() { render(currentRows()); }
+
+    function field(label, value) {
+      const dt = document.createElement("dt");
+      dt.textContent = label;
+      const dd = document.createElement("dd");
+      dd.textContent = value || "—";
+      return [dt, dd];
+    }
+
+    function openDetail(project) {
+      $("detail-title").textContent = project.project_name;
+      $("detail-summary").textContent = project.summary || "";
+      const dl = $("detail-fields");
+      dl.innerHTML = "";
+      const weight = steel(project);
+      const pairs = [
+        ["Country", project.country],
+        ["City", project.city],
+        ["Industrial zone", project.industrial_zone],
+        ["Owner / developer", project.owner_developer],
+        ["EPC / main contractor", project.epc_contractor],
+        ["Package", project.package],
+        ["Package awardee", project.package_awardee],
+        ["Stage", project.stage],
+        ["Steel tonnage", weight.muted ? "Undisclosed" : weight.text],
+        ["Investment", project.investment_value],
+        ["Sector", project.sector],
+        ["Progress", project.progress_note],
+        ["Source date", project.source_date],
+        ["Notes", project.notes],
+      ];
+      pairs.forEach(([label, value]) => {
+        if ((label === "Progress" || label === "Notes") && !value) return;
+        field(label, value).forEach((node) => dl.appendChild(node));
+      });
+      const dt = document.createElement("dt");
+      dt.textContent = "Sources";
+      const dd = document.createElement("dd");
+      (project.sources || [{ url: project.source_url, title: "Source" }]).forEach((source) => {
+        const a = document.createElement("a");
+        a.href = source.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = source.title || source.source_name || source.url;
+        dd.appendChild(a);
+        dd.appendChild(document.createElement("br"));
+      });
+      dl.appendChild(dt);
+      dl.appendChild(dd);
+      $("detail").showModal();
+    }
+
+    function stats() {
+      const countries = unique(PROJECTS.map((p) => p.country)).length;
+      const disclosed = PROJECTS.filter((p) => p.steel_tonnage_tonnes != null);
+      const tonnes = disclosed.reduce((sum, p) => sum + Number(p.steel_tonnage_tonnes), 0);
+      const newest = PROJECTS.map((p) => p.source_date || "").sort().at(-1) || "—";
+      const cards = [
+        [String(PROJECTS.length), "Tracked projects"],
+        [String(countries), "Countries with a stated location"],
+        [disclosed.length ? tonnes.toLocaleString("en-US") + " t" : "None stated", "Disclosed steel tonnage"],
+        [newest, "Newest source date"],
+      ];
+      $("stats").innerHTML = cards.map(([value, label]) =>
+        `<article class="stat"><b></b><span></span></article>`
+      ).join("");
+      [...$("stats").children].forEach((card, index) => {
+        card.querySelector("b").textContent = cards[index][0];
+        card.querySelector("span").textContent = cards[index][1];
+      });
+    }
+
+    $("mode-pill").textContent = META.demo ? "Demo snapshot" : "Live extract";
+    $("foot").textContent = META.demo
+      ? `Demo data is a snapshot of public reports, replayed without calling the Grok API. Generated ${META.generated}. Steel tonnage is Undisclosed wherever the cited source did not state a steel weight. Junzhe Ma.`
+      : `Generated ${META.generated} from a Grok extraction. Steel tonnage is Undisclosed wherever the cited source did not state a steel weight. Junzhe Ma.`;
+
+    const countries = unique(PROJECTS.map((p) => p.country || "Unspecified"));
+    fillSelect($("country"), countries, "All countries");
+    fillSelect($("stage"), META.stages, "All stages");
+    fillSelect($("sector"), unique(PROJECTS.map((p) => p.sector)), "All sectors");
+    ["q", "country", "stage", "sector", "sort"].forEach((id) => $(id).addEventListener("input", apply));
+    $("reset").addEventListener("click", () => {
+      $("q").value = "";
+      $("country").value = "";
+      $("stage").value = "";
+      $("sector").value = "";
+      $("sort").value = "date_desc";
+      apply();
+    });
+    $("close-detail").addEventListener("click", () => $("detail").close());
+    stats();
+    apply();
+  </script>
+</body>
+</html>
