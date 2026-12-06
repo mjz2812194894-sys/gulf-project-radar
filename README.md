@@ -1,8 +1,8 @@
 # Gulf Project Radar
 
-Gulf Project Radar tracks industrial construction in **Saudi Arabia** and **Oman** for people who sell steel structures: plants, factory buildings, and warehouses. It collects public signals, asks the xAI Grok API for a structured project record, merges duplicates, writes a weekly Markdown digest, and publishes a one-page dashboard.
+Gulf Project Radar tracks industrial construction in **Saudi Arabia** and **Oman** for people who sell steel structures: manufacturing plants, factory buildings, warehouses, and logistics parks, including foreign manufacturers setting up in industrial cities. It collects public signals, asks the xAI Grok API for a structured project record, merges duplicates, writes a weekly Markdown digest, and publishes a one-page dashboard.
 
-This is a portfolio project for the xAI Grok for Builders program. With no API key it runs entirely on a bundled snapshot of public reports.
+This is a portfolio project for the xAI Grok for Builders program. With no API key it runs entirely on a bundled snapshot of public reports. Of the 19 demo rows, 16 are factories, warehouses, logistics buildings, or process plants in places such as Jubail, KAEC, Jeddah's industrial cities, SPARK, Sudair, Ras Al-Khair, Sohar, Duqm, and Salalah. Three are energy projects.
 
 ![Gulf Project Radar dashboard](docs/dashboard.png)
 
@@ -92,66 +92,84 @@ The model URL is not trusted as the record's source. The collector's URL is. If 
 From [`digests/weekly-2026-12-06.md`](digests/weekly-2026-12-06.md), against the bundled baseline:
 
 ```markdown
-Compared with the bundled sample baseline (an earlier slice of this snapshot): 4 new, 1 changed, 0 no longer in the store, 16 tracked.
+Compared with the bundled sample baseline (an earlier slice of this snapshot): 4 new, 1 changed, 0 no longer in the store, 19 tracked.
 
 ## New projects
 
 | Project | Country | Stage | Sector | Investment | Steel | Source date |
 | --- | --- | --- | --- | --- | --- | --- |
-| Ceer Electric Vehicle Manufacturing Complex | Saudi Arabia | under construction | Automotive | SAR 5 billion (USD 1.3 billion) construction contract | Undisclosed | 2024-03-07 |
-| Bahri Bonded Zone | Saudi Arabia | awarded | Logistics | — | Undisclosed | 2024-02-27 |
-| Sipchem EVA plant expansion | — | awarded | Petrochemicals | $187 million (SAR 701.25 million) | Undisclosed | 2024-07-02 |
-| Chemanol methanol plant expansion | Saudi Arabia | awarded | Petrochemicals | — | Undisclosed | 2024-09-19 |
+| Arctech Jeddah tracker factory | Saudi Arabia | land agreement | Solar equipment | — | Undisclosed | — |
+| TrinaTracker Jeddah factory | Saudi Arabia | land agreement | Solar equipment | — | Undisclosed | 2025-02-19 |
+| Sweet Night mattress factory | Oman | land agreement | Manufacturing | $70 million | Undisclosed | 2025-07-02 |
+| Drinda Sohar solar-cell plant | Oman | land agreement | Solar cells | — | Undisclosed | 2024-10-31 |
 
 ## Changed projects
 
-### NEOM Green Hydrogen plant
+### SeAH Gulf Special Steel pipe factory
 
-Source: https://nghc.com/news/worlds-largest-green-hydrogen-plant-achieves-90-overall-construction-completion-across-all-sites/
+Source: https://dussur.com/seah-gulf-special-steel-industries-held-groundbreaking-ceremony-for-the-kingdoms-first-stainless-seamless-pipe-and-tube-production-plant/
 
-- progress note: — → 90 percent overall construction completion as of 26 March 2026; renewable generation assets about 95 percent complete; first green ammonia planned for 2027.
+- stage: awarded → under construction
 ```
 
-Steel is Undisclosed on every row of this snapshot. None of the cited reports stated a structural steel weight.
+Steel is Undisclosed on every row of this snapshot. None of the cited reports stated a structural steel weight. Pipe output, solar-cell gigawatts, and floor area are not converted into tonnes.
 
 ## Sample data
 
 The demo set is a **snapshot of public reports**, not a live survey and not a claim about today's site status. Stage and figures are what the cited page said. Where a page did not state a field, the record leaves it empty.
 
-Sixteen projects are built from eighteen source items (Amiral and the NEOM hydrogen plant each have two pages, which the deduper merges).
+Nineteen projects are built from 22 source items. Amiral, the NEOM hydrogen plant, and the SeAH pipe factory each have two pages, which the deduper merges.
 
-| Project | Source date | Primary page |
-| --- | --- | --- |
-| Amiral petrochemical complex | 2023-06-24 | [Aramco](https://www.aramco.com/en/news-media/news/2023/aramco-and-totalenergies-award-contracts-for-$11-billion-amiral-project) |
-| Jafurah phase two | 2024-06-30 | [Aramco](https://www.aramco.com/en/news-media/news/2024/aramcos-strategic-gas-expansion-progresses-with-25bn-contract-awards) |
-| Master Gas System phase three | 2024-06-30 | Same Aramco release as Jafurah phase two |
-| Ma'aden third phosphate plant | 2025-01-16 | [Arab News](https://www.arabnews.com/node/2586671/business-economy) |
-| Marsa LNG | 2024-04-22 | [TotalEnergies](https://totalenergies.com/newsroom/oman-totalenergies-launches-marsa-lng-project-and-deploys-its-multi-energy) |
-| Duqm Refinery, Marafiq Duqm, Ras Markaz storage | 2024-02-07 | [Foreign Ministry of Oman](https://www.fm.gov.om/en/1640/) |
-| NEOM Green Hydrogen plant | 2026-03-26 | [NGHC](https://nghc.com/news/worlds-largest-green-hydrogen-plant-achieves-90-overall-construction-completion-across-all-sites/) |
-| Lucid AMP-2 | 2023-09-27 | [Arab News](https://www.arabnews.com/node/2381571/business-economy) |
-| Ceer EV complex | 2024-03-07 | [PIF](https://www.pif.gov.sa/en/news-and-insights/newswire/2024/ceer-awards-construction-contract-to-build-its-electric-car-complex-in-saudi-arabia/) |
-| Bahri Bonded Zone | 2024-02-27 | [SaudiGulf Projects](https://www.saudigulfprojects.com/2024/02/zamil-steel-awarded-significant-contract-from-bahri-logistics-company/) |
-| Advanced isopropanol plant | 2024-02-17 | [Argaam / Tadawul](https://www.argaam.com/en/article/articledetail/id/1706591) |
-| HYPORT Duqm | 2024-07-31 | [DEME PDF](https://www.deme-group.com/sites/default/files/2024-07/P2024%20HYPORT%20ENERGY%20DUQM%2020240731%20ENG_0.pdf) |
-| Sipchem EVA expansion | 2024-07-02 | [Argaam / Tadawul](https://www.argaam.com/en/article/articledetail/id/1738238) |
-| Chemanol methanol expansion | 2024-09-19 | [Global Flow Control](https://globalflowcontrol.com/newsroom/chemanol-awards-methanol-plant-expansion-contract-to-mcdermott/) |
+Factories, warehouses, and logistics (16):
+
+| Project | Where | Source date | Primary page |
+| --- | --- | --- | --- |
+| Ceer EV complex | KAEC | 2024-03-07 | [PIF](https://www.pif.gov.sa/en/news-and-insights/newswire/2024/ceer-awards-construction-contract-to-build-its-electric-car-complex-in-saudi-arabia/) |
+| Lucid AMP-2 | KAEC | 2023-09-27 | [Arab News](https://www.arabnews.com/node/2381571/business-economy) |
+| Bahri Bonded Zone warehouse | Jeddah Islamic Port | 2024-02-27 | [SaudiGulf Projects](https://www.saudigulfprojects.com/2024/02/zamil-steel-awarded-significant-contract-from-bahri-logistics-company/) |
+| Maersk Arabia warehouses | Jeddah Islamic Port | 2023-03-05 | [Argaam / Tadawul](https://www.argaam.com/en/article/articledetail/id/1626167) |
+| SeAH stainless pipe factory | SPARK | 2023-02-01 | [Dussur groundbreaking](https://dussur.com/seah-gulf-special-steel-industries-held-groundbreaking-ceremony-for-the-kingdoms-first-stainless-seamless-pipe-and-tube-production-plant/) |
+| Arctech tracker factory | Jeddah | undated | [Arctech](https://en.arctechsolar.com/arctech-signs-land-lease-agreement-with-saudi-modon-strengthening-overseas-production/) |
+| TrinaTracker factory | Jeddah 3rd Industrial City | 2025-02-19 | [Trinasolar](https://www.trinasolar.com/en-mea/resources/newsroom/wed-20250219-2000/) |
+| Al-Omran industrial plot | Sudair City for Industry and Business | 2023-04-12 | [Argaam / Tadawul](https://www.argaam.com/en/article/articledetail/id/1636260) |
+| Vale iron-ore hub | Ras Al-Khair | 2025-01-16 | [Vale](https://vale.com/w/vale-and-royal-comission-of-jubail-and-yanbu-sign-land-reservation-agreement-for-multi-million-dollar-mega-hub-at-ras-al-khair) |
+| Ma'aden third phosphate plant | Ras Al-Khair and Wa'ad Al-Shamal | 2025-01-16 | [Arab News](https://www.arabnews.com/node/2586671/business-economy) |
+| Amiral petrochemical complex | Jubail (SATORP) | 2023-06-24 | [Aramco](https://www.aramco.com/en/news-media/news/2023/aramco-and-totalenergies-award-contracts-for-$11-billion-amiral-project) |
+| Advanced isopropanol plant | Jubail Industrial City | 2024-02-17 | [Argaam / Tadawul](https://www.argaam.com/en/article/articledetail/id/1706591) |
+| Chemanol methanol expansion | Jubail Industrial City | 2024-09-19 | [Global Flow Control](https://globalflowcontrol.com/newsroom/chemanol-awards-methanol-plant-expansion-contract-to-mcdermott/) |
+| Drinda solar-cell plant | Sohar Free Zone | 2024-10-31 | [Muscat Daily](https://www.muscatdaily.com/2024/11/02/chinese-firm-signs-deal-to-set-up-5gw-solar-panel-manufacturing-unit-in-suhar/) |
+| Sweet Night mattress factory | SOHAR Freezone | 2025-07-02 | [Oman Observer](https://www.omanobserver.om/article/1172845/business/economy/mattress-manufacturing-plant-in-sohar-freezone) |
+| GFCL EV battery-materials plant | Salalah Free Zone | issue month only | [OPAZ magazine, Oct 2025](https://setupoman.com/wp-content/uploads/2025/10/Duqm_Magazine_october2025_Issue41_En.pdf) |
+
+Energy (3):
+
+| Project | Where | Source date | Primary page |
+| --- | --- | --- | --- |
+| Duqm Refinery | Duqm SEZ | 2024-02-07 | [Foreign Ministry of Oman](https://www.fm.gov.om/en/1640/) |
+| Marsa LNG | Port of Sohar | 2024-04-22 | [TotalEnergies](https://totalenergies.com/newsroom/oman-totalenergies-launches-marsa-lng-project-and-deploys-its-multi-energy) |
+| NEOM Green Hydrogen plant | Oxagon, NEOM | 2026-03-26 | [NGHC](https://nghc.com/news/worlds-largest-green-hydrogen-plant-achieves-90-overall-construction-completion-across-all-sites/) |
 
 ### Fields and sources that were not filled
 
-- **Steel tonnage.** Not stated in any of these pages. Bahri states about 37,000 m². Ceer states site area. Several pages state tonnes of product (isopropanol, EVA, hydrogen, phosphate). Those are not steel.
-- **Sipchem EVA expansion.** The Argaam report of the Tadawul statement does not give country, city, or industrial zone.
-- **Chemanol.** Contract value was not disclosed. The report describes EPC-related services, including earlier engineering and cost estimation.
+- **Steel tonnage.** Not stated on any of these pages. Stated floor or plot areas (Bahri about 37,000 m², Ceer, SeAH 177,845 m², Sweet Night 96,000 m², Al-Omran 56,274 m², GFCL about 370,000 m², Arctech's printed `97,00㎡`) are not converted into tonnes. Product figures are not steel either: SeAH's 20,000 tons a year of pipe, Vale's 12 million tons of cold-briquetted iron, Ma'aden's phosphate tonnes, Advanced's isopropanol tonnes, or gigawatts of cells and trackers.
+- **Arctech Jeddah.** The company page does not date the lease, does not name the industrial city inside Jeddah, and prints the area as `97,00㎡`. No investment is stated.
+- **TrinaTracker.** The headline says the factory opens. The body says a MODON land lease and that operations were set to begin in Q1 2025, so the stage is land agreement, not operating. The USD 125.2 billion figure on the page is a solar-market projection, not this factory.
+- **Drinda Sohar.** Muscat Daily is reporting a JTPV social-media post, not the lease itself. The headline says a 5GW unit and the body says two phases of 5GW each. No investment is stated. The headline spells the city Suhar; the quoted lease name is Sohar Free Zone.
+- **Al-Omran Sudair.** The Tadawul statement gives the plot and the rent. It does not say what will be manufactured, so product, contractor, and project investment are empty. Rent is not stored as the investment.
+- **Vale Ras Al-Khair.** The page says "multi-million-dollar" and gives no number. It is a land reservation, not an EPC award.
+- **GFCL Salalah.** The October 2025 OPAZ magazine does not give the signing day, so the source date is empty. It does not say the agreement is a lease or a construction contract, and it does not say work has started, so the stage is announced. Amounts are in Omani riyals.
+- **SeAH.** More than 1 billion Saudi riyals is the project investment. The EPC contract is stated separately as more than 260 million Saudi riyals. The 20,000 tons a year are pipe output.
+- **Maersk warehouses.** SAR 718.8 million includes VAT. No US-dollar figure and no steel tonnage.
+- **Chemanol.** Contract value was not disclosed.
 - **Marsa LNG.** The TotalEnergies release does not state a project investment.
-- **Jafurah phase two and Master Gas System phase three.** The Aramco release does not name the individual contractors. The "$100 billion" lifecycle comment is an expectation for Jafurah as a whole and is not stored as the phase-two investment.
-- **Duqm Refinery.** The Foreign Ministry page describes capital of more than 3.5 billion Omani riyals. It also says the project raises the Sultanate's refining capacity above 500,000 barrels per day. That is the Sultanate's figure, not a stated nameplate for this refinery, so it is not stored as plant capacity. No EPC contractor is named. The page is an unofficial English version of an Arabic report.
+- **Duqm Refinery.** Capital exceeding 3.5 billion Omani riyals is stated. The page's "more than 500,000 barrels per day" is the Sultanate's refining capacity, not a stated nameplate for this refinery. No EPC contractor is named. The page is an unofficial English version of an Arabic report.
 - **Advanced isopropanol plant.** The Tadawul table, as relayed by Argaam, prints `USD 191,255,000 million`. The digits are kept and `investment_usd` is left empty because the unit word does not match the digits.
 - **NEOM Green Hydrogen.** `$8.4 billion` is the May 2023 financial close on the company timeline. Other published cost figures were not used. The timeline says notice to proceed was in June 2023 and does not give a day, so that source item is dated 30 June 2023.
-- **HYPORT Duqm.** bp's 49% stake was an agreement expected to complete in the third quarter of 2024. The 31 July 2024 release does not confirm that the transaction had closed. No investment is stated.
 - **Bahri Bonded Zone.** September 2024 is the delivery date the company stated, not a confirmed completion. No contract value is stated.
 - **Lucid AMP-2.** No investment and no contractor are stated in the Arab News report.
-- **Stages with no sample row.** `announced`, `land agreement`, and `tender` are in the schema and the dashboard filters. This snapshot has no record in those stages.
-- **Zawya RSS.** Zawya project pages are useful, but on 6 December 2026 no stable public RSS document was confirmed, so Zawya is not a default feed. Add a working URL under `collectors` in `config/sources.yaml`. Arab News, Saudi Gazette Business, and Times of Oman returned RSS documents and are enabled.
+- **No tender-stage row.** `tender` is in the schema and the stage filter. This snapshot has no record in that stage. `announced` and `land agreement` do have rows.
+- **Yanbu and Riyadh's 2nd Industrial City.** No page checked for this snapshot named a factory or warehouse there clearly enough to add. Arctech's own release says Jeddah and does not say Second Industrial City, so that city is not filled in.
+- **Zawya RSS.** On 6 December 2026 no stable public RSS document was confirmed, so Zawya is not a default feed. Arab News, Saudi Gazette Business, and Times of Oman are enabled.
 
 Default feeds, checked the same day:
 
